@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reproductor Podcast Embedible</title>
+    <style>
+        /* Oculta los márgenes por defecto para que el reproductor ocupe todo el espacio del iframe */
+        body { margin: 0; padding: 0; background-color: transparent; }
+        audio { 
+            width: 100%; 
+            min-height: 50px; 
+            /* Estilo básico de reproductor */
+        }
+        .error { 
+            color: red; 
+            font-family: sans-serif; 
+            padding: 10px; 
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="podcast-player" controls>
+        Tu navegador no soporta el elemento de audio.
+    </audio>
+
+    <div id="error-message" class="error" style="display:none;">
+        Error: La URL del MP3 no fue especificada en el parámetro 'mp3'.
+    </div>
+
+    <script>
+        // Función de utilidad para obtener un parámetro de la URL
+        function getUrlParameter(name) {
+            name = name.replace(/[\[]/, '\\[').replace(/[\]]/, '\\]');
+            // Busca el parámetro 'mp3' en la URL
+            var regex = new RegExp('[\\?&]' + name + '=([^&#]*)');
+            var results = regex.exec(location.search);
+            // Si encuentra el resultado, decodifica la URL para manejar espacios y caracteres especiales
+            return results === null ? '' : decodeURIComponent(results[1].replace(/\+/g, ' '));
+        };
+
+        const mp3Url = getUrlParameter('mp3');
+        const player = document.getElementById('podcast-player');
+        const errorMessage = document.getElementById('error-message');
+
+        if (mp3Url) {
+            // Asigna la URL del parámetro como fuente del reproductor
+            player.src = mp3Url;
+            errorMessage.style.display = 'none';
+        } else {
+            // Si no hay URL, oculta el reproductor y muestra el error
+            player.style.display = 'none';
+            errorMessage.style.display = 'block';
+        }
+    </script>
+
+</body>
+</html>
